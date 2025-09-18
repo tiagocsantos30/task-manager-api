@@ -1,0 +1,18 @@
+version: '3.8' # Usamos a versão 3.8 do Docker Compose
+
+services:
+  db:
+    image: postgres:13
+    container_name: taskmanager_db
+    ports:
+      - "5432:5432"  # Garanta que está mapeando para 5432
+    environment:
+      POSTGRES_DB: taskmanager
+      POSTGRES_USER: devuser
+      POSTGRES_PASSWORD: devpassword
+    volumes:
+      - data-volume:/var/lib/postgresql/data
+    command: ["postgres", "-c", "listen_addresses=*"]
+
+volumes:
+  data-volume:
